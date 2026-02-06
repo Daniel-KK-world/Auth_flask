@@ -1,7 +1,13 @@
 {% extends "base.html" %} {% block body%}
-<div class="container.2"></div>
-<h1>Welcome, {{username}}</h1>
-<p>Welcome to your Bright Future Dashboard</p>
-<a href="{{url_for('logout')}}" class="btn btn-logout"
-  >Logout {% endblock %}
-</a>
+<div class="container-2">
+  {% if profile_pic %}
+  <div style="text-align: center; margin: 20px 0;">
+    <img src="{{ profile_pic }}" alt="Profile Picture" style="border-radius: 50%; width: 100px; height: 100px;" />
+  </div>
+  {% endif %}
+  
+  <h1>Welcome, {{username}}</h1>
+  <p>Welcome to your Bright Future Dashboard</p>
+  <a href="{{url_for('logout')}}" class="btn btn-logout">Logout</a>
+</div>
+{% endblock %}
